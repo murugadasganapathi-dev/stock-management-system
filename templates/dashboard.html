@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Stock Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4">📊 Dashboard</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card">
+                <p>📦 Total Stock Items</p>
+                <h3>{{ total_items }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                <p>📊 Total Quantity</p>
+                <h3>{{ total_quantity }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                <p>⚠️ Low Stock Items</p>
+                <h3>{{ low_stock_items }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                <p>👥 Total Employees</p>
+                <h3>{{ total_employees }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📦 Stock by Category</h5>
+                </div>
+                <div class="card-body">
+                    {% if categories %}
+                        <ul class="list-group">
+                            {% for category, count in categories.items() %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ category }}
+                                    <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">No stock data available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">🎯 Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/stock" class="btn btn-outline-primary">📦 View All Stock</a>
+                        <a href="/stock/add" class="btn btn-outline-success">➕ Add Stock Item</a>
+                        <a href="/stock/low-stock" class="btn btn-outline-warning">⚠️ View Low Stock</a>
+                        <a href="/employees" class="btn btn-outline-info">👥 View Employees</a>
+                        <a href="/suppliers" class="btn btn-outline-secondary">🏢 View Suppliers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Summary -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">📈 System Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <h6>Total Suppliers</h6>
+                            <h3 class="text-primary">{{ total_suppliers }}</h3>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h6>System Status</h6>
+                            <h3 class="text-success">🟢 Active</h3>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h6>Last Updated</h6>
+                            <h3 class="text-secondary">Just now</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
+

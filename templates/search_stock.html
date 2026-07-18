@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Search Stock - Stock Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">🔍 Search Stock</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="POST">
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" name="search_code" placeholder="Enter item code..." required>
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if items %}
+    <div class="row">
+        {% for item in items %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.name }}</h5>
+                    <p class="card-text">
+                        <strong>Code:</strong> {{ item.code }}<br>
+                        <strong>Category:</strong> {{ item.category }}<br>
+                        <strong>Quantity:</strong> {{ item.quantity }} {{ item.unit }}<br>
+                        <strong>Reorder Level:</strong> {{ item.reorder_level }}<br>
+                        <strong>Min Stock:</strong> {{ item.min_stock }} | <strong>Max Stock:</strong> {{ item.max_stock }}<br>
+                        <strong>Notes:</strong> {{ item.notes or 'N/A' }}
+                    </p>
+                    {% if item.quantity <= item.reorder_level %}
+                    <span class="badge bg-danger">⚠️ Low Stock</span>
+                    {% else %}
+                    <span class="badge bg-success">✓ In Stock</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

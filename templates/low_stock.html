@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Low Stock Items - Stock Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">⚠️ Low Stock Items</h1>
+
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Alert!</strong> The following items are below their reorder level and need to be restocked.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Current Qty</th>
+                    <th>Reorder Level</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if items %}
+                    {% for item in items %}
+                    <tr>
+                        <td><strong>{{ item.code }}</strong></td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.reorder_level }}</td>
+                        <td>{{ item.status }}</td>
+                        <td>
+                            <a href="/stock/search?code={{ item.code }}" class="btn btn-sm btn-info">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">✓ All items are in good stock levels</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

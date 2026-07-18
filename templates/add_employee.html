@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Employee - Stock Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8 offset-md-2">
+            <h1>➕ Add Employee</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="emp_id" class="form-label">Employee ID *</label>
+                            <input type="text" class="form-control" id="emp_id" name="emp_id" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="department" class="form-label">Department *</label>
+                            <input type="text" class="form-control" id="department" name="department" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="position" class="form-label">Position *</label>
+                            <input type="text" class="form-control" id="position" name="position" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="salary" class="form-label">Salary *</label>
+                                <input type="text" class="form-control" id="salary" name="salary" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="contact" class="form-label">Contact Number *</label>
+                                <input type="text" class="form-control" id="contact" name="contact" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/employees" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Add Employee</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

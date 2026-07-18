@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Add Stock - Stock Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8 offset-md-2">
+            <h1>➕ Add Stock Item</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="item_code" class="form-label">Item Code *</label>
+                            <input type="text" class="form-control" id="item_code" name="item_code" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="item_name" class="form-label">Item Name *</label>
+                            <input type="text" class="form-control" id="item_name" name="item_name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category *</label>
+                            <input type="text" class="form-control" id="category" name="category" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="quantity" class="form-label">Quantity *</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="unit" class="form-label">Unit *</label>
+                                <input type="text" class="form-control" id="unit" name="unit" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="reorder_level" class="form-label">Reorder Level *</label>
+                                <input type="number" class="form-control" id="reorder_level" name="reorder_level" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="min_stock" class="form-label">Min Stock *</label>
+                                <input type="number" class="form-control" id="min_stock" name="min_stock" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="max_stock" class="form-label">Max Stock *</label>
+                                <input type="number" class="form-control" id="max_stock" name="max_stock" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/stock" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Add Stock</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
